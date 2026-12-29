@@ -137,7 +137,8 @@
                         "v6.1.2"
                         "v6.1.3"
                         "v6.1.4"
-                        "v6.2.0"]}}})
+                        "v6.2.0"
+                        "v6.2.1"]}}})
 
 (def resource-path "resources/contajners")
 
