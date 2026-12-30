@@ -207,9 +207,10 @@
 (defn ->operations
   "Given a set of namespaces, path and a io.swagger.v3.oas.models.PathItem returns a list of maps of operations."
   [namespaces path ^PathItem path-item]
-  (->> (.readOperationsMap path-item)
-       (map #(->operation path (key %) (val %)))
-       (map #(hash-map (->category path namespaces) %))))
+  (let [path (s/replace-first path #"^/v\{version\}" "")] ;; special case for v6.2+
+    (->> (.readOperationsMap path-item)
+         (map #(->operation path (key %) (val %)))
+         (map #(hash-map (->category path namespaces) %)))))
 
 (defn parse
   "Given a set of namespaces and the OpenAPI 2.0 spec as a string, returns the spec in the following format:
